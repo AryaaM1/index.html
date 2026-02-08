@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DO YOU REALLY TRUST THIS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Inter",system-ui,sans-serif;background:linear-gradient(135deg,#1a1d2e,#11131f);color:#eaeaf0}
+.quote{position:fixed;opacity:0.15;font-style:italic;pointer-events:none}
+.q1{top:8%;left:5%}.q2{bottom:18%;right:12%}.q3{top:55%;left:40%}
+.tabs{display:flex;background:#0f1220}
+.tab{flex:1;padding:14px;text-align:center;cursor:pointer;color:#999;font-weight:600}
+.tab.active{background:#2b3050;color:#fff}
+.section{display:none;padding:24px}
+.section.active{display:block}
+.panel{max-width:950px;margin:auto;background:rgba(255,255,255,0.04);padding:26px;border-radius:14px;backdrop-filter:blur(8px)}
+#clock{text-align:center;font-family:"Courier New",monospace;font-size:3.8rem;letter-spacing:4px;margin-bottom:20px}
+.modeTabs{display:flex;gap:6px;margin-bottom:14px}
+.modeTab{flex:1;padding:10px;text-align:center;cursor:pointer;border-radius:8px;background:#14182b;color:#aaa}
+.modeTab.active{background:#4f6cff;color:#fff}
+button,input,select,textarea{padding:10px;border-radius:8px;border:none;font-size:14px}
+button{background:#4f6cff;color:#fff;font-weight:600;cursor:pointer}
+button.danger{background:#ff4f4f}
+button.snooze{background:#ffb703;color:#000}
+ul{list-style:none;padding:0}
+li{margin:8px 0}
+.gravityBox{background:#0f1326;padding:20px;border-radius:12px}
+.gravityTime{text-align:center;font-size:2rem;margin-bottom:10px}
+.slider{width:100%}
+#wakeArea{height:260px;background:#0c0f1d;border-radius:14px;position:relative;margin-top:15px;display:none}
+#wakeBtn{position:absolute;padding:14px 24px;background:#ff4f81;color:#000;font-weight:bold}
+.lyrics{margin-top:20px;opacity:0.85;font-size:0.95rem;line-height:1.6;white-space:pre-line}
+#hi img{max-width:100%;border-radius:12px;margin-top:15px;display:none}
+.quizContainer{margin-top:15px;background:#1a1d2e;padding:15px;border-radius:10px;}
+.countdownTitle{font-size:1.2rem;font-weight:bold;margin-bottom:5px;color:#ff4f4f;}
+.countdownDisplay{font-size:1.5rem;font-weight:bold;margin-bottom:10px;}
+</style>
+</head>
+<body>
+
+<div class="quote q1">you are not your job</div>
+<div class="quote q2">control is an illusion</div>
+<div class="quote q3">wake up</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('home',this)">DO YOU REALLY TRUST THIS</div>
+  <div class="tab" onclick="showTab('timer',this)">Timer</div>
+  <div class="tab" onclick="showTab('stopwatch',this)">Cronómetro</div>
+  <div class="tab" onclick="showTab('hi',this)">hi</div>
+  <div class="tab" onclick="showTab('description',this)">Description</div>
+</div>
+
+<div id="home" class="section active">
+  <div class="panel">
+    <div id="clock">00:00:00</div>
+
+    <h3>Alarms</h3>
+    <div class="modeTabs">
+      <div class="modeTab active" onclick="showMode('normal',this)">Normal</div>
+      <div class="modeTab" onclick="showMode('gravity',this)">Gravity</div>
+      <div class="modeTab" onclick="showMode('mean',this)">Mean Girls</div>
+      <div class="modeTab" onclick="showMode('benito',this)">BENITO</div>
+      <div class="modeTab" onclick="showMode('johnny',this)">Here's Johnny</div>
+      <div class="modeTab" onclick="showMode('brainrot',this)">Brainrot</div>
+    </div>
+
+    <!-- NORMAL -->
+    <div id="normal" class="alarmMode">
+      <input type="time" id="normalTime">
+      <button onclick="addAlarm('normal')">Add Alarm</button>
+    </div>
+
+    <!-- GRAVITY -->
+    <div id="gravity" class="alarmMode" style="display:none">
+      <div class="gravityBox">
+        <div class="gravityTime" id="gravityTime">07:30</div>
+        <input type="range" min="0" max="1439" value="450" class="slider" id="gravitySlider">
+        <button onclick="addAlarm('gravity')">Add Gravity Alarm</button>
+        <div id="wakeArea">
+          <button id="wakeBtn">CLICK ME</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEAN -->
+    <div id="mean" class="alarmMode" style="display:none">Coming soon 💅</div>
+
+    <!-- BENITO -->
+    <div id="benito" class="alarmMode" style="display:none">
+      <p><strong>benitoooo</strong></p>
+      <p>Sing it right or it never stops.</p>
+      <input type="time" id="benitoTime"><br><br>
+      <div class="lyrics" id="benitoLyrics">
+Debí tirar más fotos de cuando te tuve  
+Debí darte más besos y abrazos las veces que pude
+      </div>
+      <textarea id="benitoInput" rows="3" placeholder="Sing it here..." style="width:100%;margin-top:10px"></textarea>
+      <br><br>
+      <button onclick="addAlarm('benito')">Add Benito Alarm</button>
+      <div id="benitoStatus" style="margin-top:10px;opacity:0.8"></div>
+    </div>
+
+    <!-- HERE'S JOHNNY -->
+    <div id="johnny" class="alarmMode" style="display:none">
+      <p><strong>THIS IS A JAPANESE RITUAL, IF YOU DO NOT STOP YOU WILL BE CURSED AND EXECUTED IN</strong></p>
+      <input type="time" id="johnnyTime"><br><br>
+      <button onclick="addAlarm('johnny')">Add Johnny Alarm</button>
+      <div class="quizContainer" id="johnnyQuiz" style="display:none;">
+        <div class="countdownTitle">COUNTDOWN TO DEATH</div>
+        <div class="countdownDisplay" id="countdownDisplay"></div>
+        <div id="quizQuestions"></div>
+      </div>
+    </div>
+
+    <!-- BRAINROT -->
+    <div id="brainrot" class="alarmMode" style="display:none">
+      <p><strong>Brainrot Alarm 🧠</strong></p>
+      <p>Answer 5 randomized brainrot riddles to stop the alarm!</p>
+      <input type="time" id="brainrotTime"><br><br>
+      <button onclick="addAlarm('brainrot')">Add Brainrot Alarm</button>
+      <div class="quizContainer" id="brainrotQuiz" style="display:none;">
+        <div id="brainrotQuestions"></div>
+      </div>
+    </div>
+
+    <ul id="alarmList"></ul>
+    <div id="alarmControls" style="display:none">
+      <button class="snooze" onclick="snooze()">Snooze 4 min</button>
+      <button class="danger" onclick="stopAlarm()">Stop</button>
+    </div>
+  </div>
+</div>
+
+<!-- TIMER -->
+<div id="timer" class="section">
+  <div class="panel">
+    <h2>Timer</h2>
+    <input type="number" id="tMin" placeholder="Min">
+    <input type="number" id="tSec" placeholder="Sec"><br>
+    <div id="timerDisplay">00:00</div>
+    <button onclick="startTimer()">Start</button>
+    <button class="danger" onclick="resetTimer()">Reset</button>
+  </div>
+</div>
+
+<!-- STOPWATCH -->
+<div id="stopwatch" class="section">
+  <div class="panel">
+    <h2>Cronómetro</h2>
+    <p><em>EXACTAMENTE DE LO QUE HUYES TERMINAS PERSIGUIENDO</em></p>
+    <p><em>Sé que he hecho mal, dejé tu corazón destrozado
+¿Es eso lo que hacen los demonios?
+Te llevó tan bajo, donde sólo van los tontos
+Sacudí al ángel que hay en ti
+Ahora me estoy levantando del suelo
+Elevándose hacia ti
+Lleno de toda la fuerza que encontré
+No hay nada que no pueda hacer
+Necesito saberlo ahora, saberlo ahora
+¿Puedes amarme de nuevo?
+Necesito saberlo ahora, saberlo ahora
+¿Puedes amarme de nuevo?
+Necesito saberlo ahora, saberlo ahora
+¿Puedes amarme de nuevo?
+Necesito saberlo ahora, saberlo ahora
+¿Puedes amarme de nuevo?
+¿Puedes amarme de nuevo?
+es imperdonable
+Robé y quemé tu alma
+¿Es eso lo que hacen los demonios?
+Ellos gobiernan lo peor de mí
+Destruye todo
+Derriban ángeles como tú
+Ahora me estoy levantando del suelo
+Elevándose hacia ti
+Lleno de toda la fuerza que encontré
+No hay nada que no pueda hacer
+Necesito saberlo ahora, saberlo ahora
+¿Puedes amarme de nuevo?
+Necesito saberlo ahora, saberlo ahora
+¿Puedes amarme de nuevo?
+¿Puedes amarme de nuevo?
+Oh, te lo dije una vez más
+No puedo hacer esto de nuevo, haz esto de nuevo, oh
+Te lo dije una vez más
+No puedo hacer esto otra vez, hacer esto otra vez, oh no
+Necesito saberlo ahora, saberlo ahora
+¿Puedes amarme de nuevo?
+Necesito saberlo ahora, saberlo ahora
+¿Puedes amarme de nuevo?
+Necesito saberlo ahora, saberlo ahora
+¿Puedes amarme de nuevo? (Oh, oh)
+¿Puedes amarme de nuevo?
+¿Puedes amarme de nuevo?</em></p>
+    <div id="swDisplay">00:00:00</div>
+    <button onclick="startSW()">Iniciar</button>
+    <button onclick="stopSW()">Detener</button>
+    <button class="danger" onclick="resetSW()">Reiniciar</button>
+  </div>
+</div>
+
+<!-- HI -->
+<div id="hi" class="section">
+  <div class="panel">
+    <button onclick="showImage()">hi</button>
+    <img id="hiImage" src="KanyeWest.png">
+  </div>
+</div>
+
+<!-- DESCRIPTION -->
+<div id="description" class="section">
+  <div class="panel">
+    <h2>Description</h2>
+    <p>"Nagoor biryani ulundhoor pettai la irukura naai ku dhan kedaikunu eludhirundha adha yaralaium matha mudiyadhu."</p>
+     
+    <h2> YOU DONT NEED A DESCRIPTION JUST HMU AT 93425***07 ;)
+  </div>
+</div>
+
+<audio id="alarmSound"></audio>
+
+<script>
+const alarmSound=document.getElementById("alarmSound");
+const gravitySlider=document.getElementById("gravitySlider");
+const gravityTime=document.getElementById("gravityTime");
+const wakeBtn=document.getElementById("wakeBtn");
+const wakeArea=document.getElementById("wakeArea");
+const benitoStatus=document.getElementById("benitoStatus");
+const benitoInput=document.getElementById("benitoInput");
+const johnnyQuiz=document.getElementById("johnnyQuiz");
+const countdownDisplay=document.getElementById("countdownDisplay");
+const quizQuestionsDiv=document.getElementById("quizQuestions");
+const brainrotQuiz=document.getElementById("brainrotQuiz");
+const brainrotQuestionsDiv=document.getElementById("brainrotQuestions");
+
+let alarms=[],ringing=null,sw=0,swInt,tInt,remain;
+let countdownInterval;
+
+// Tabs and Modes
+function showTab(id,el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+function showMode(id,el){
+  document.querySelectorAll('.alarmMode').forEach(m=>m.style.display='none');
+  document.querySelectorAll('.modeTab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).style.display='block';
+  el.classList.add('active');
+}
+
+// Clock
+setInterval(()=>{const d=new Date();document.getElementById("clock").textContent=d.toLocaleTimeString();checkAlarms(d);},1000);
+
+// Gravity slider
+gravitySlider.oninput=()=>{const v=+gravitySlider.value;gravityTime.textContent=`${String(Math.floor(v/60)).padStart(2,"0")}:${String(v%60).padStart(2,"0")}`;};
+
+// Add alarm
+function addAlarm(mode){
+  let time;
+  if(mode==="normal") time=document.getElementById("normalTime").value;
+  else if(mode==="gravity") time=gravityTime.textContent;
+  else if(mode==="benito") time=document.getElementById("benitoTime").value;
+  else if(mode==="johnny") time=document.getElementById("johnnyTime").value;
+  else if(mode==="brainrot") time=document.getElementById("brainrotTime").value;
+  if(!time) return alert("Select a time!");
+  alarms.push({time,mode});
+  renderAlarms();
+}
+function renderAlarms(){const alarmList=document.getElementById("alarmList");alarmList.innerHTML="";alarms.forEach((a,i)=>alarmList.innerHTML+=`<li>${a.time} (${a.mode}) <button class="danger" onclick="del(${i})">Delete</button></li>`);}
+function del(i){alarms.splice(i,1);renderAlarms();}
+
+// Check alarms
+function checkAlarms(d){
+  const now=d.toTimeString().slice(0,5);
+  alarms.forEach(a=>{
+    if(a.time===now && !ringing){
+      ringing=a;
+      if(a.mode==="normal"){alarmSound.src="sky.mp3";alarmSound.loop=true;alarmSound.play();document.getElementById("alarmControls").style.display="block";}
+      else if(a.mode==="gravity"){alarmSound.src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg";alarmSound.loop=true;alarmSound.play();wakeArea.style.display="block";}
+      else if(a.mode==="benito"){startBenitoCycle();}
+      else if(a.mode==="johnny"){startJohnnyMode();}
+      else if(a.mode==="brainrot"){startBrainrotMode();}
+    }
+  });
+}
+
+// Snooze & Stop
+function snooze(){const d=new Date();d.setMinutes(d.getMinutes()+4);ringing.time=d.toTimeString().slice(0,5);stopAlarm();renderAlarms();}
+function stopAlarm(){alarmSound.pause();alarmSound.currentTime=0;ringing=null;document.getElementById("alarmControls").style.display="none";wakeArea.style.display="none";johnnyQuiz.style.display="none";brainrotQuiz.style.display="none";quizQuestionsDiv.innerHTML="";brainrotQuestionsDiv.innerHTML="";clearInterval(countdownInterval);}
+
+// Wake button
+wakeBtn.onmouseover=()=>{wakeBtn.style.left=Math.random()*80+"%";wakeBtn.style.top=Math.random()*80+"%";}
+wakeBtn.onclick=stopAlarm;
+function showImage(){document.getElementById("hiImage").style.display="block";}
+
+// Stopwatch
+function startSW(){clearInterval(swInt);swInt=setInterval(()=>{sw++;document.getElementById("swDisplay").textContent=`${String(sw/3600|0).padStart(2,"0")}:${String((sw/60)%60|0).padStart(2,"0")}:${String(sw%60).padStart(2,"0")}`;},1000);}
+function stopSW(){clearInterval(swInt);}
+function resetSW(){stopSW();sw=0;document.getElementById("swDisplay").textContent="00:00:00";}
+
+// Timer
+function startTimer(){remain=(+document.getElementById("tMin").value||0)*60+(+document.getElementById("tSec").value||0);clearInterval(tInt);tInt=setInterval(()=>{if(remain<=0){clearInterval(tInt);return;}remain--;document.getElementById("timerDisplay").textContent=`${String(remain/60|0).padStart(2,"0")}:${String(remain%60).padStart(2,"0")}`;},1000);}
+function resetTimer(){clearInterval(tInt);document.getElementById("timerDisplay").textContent="00:00";}
+
+// Benito
+function startBenitoCycle(){benitoStatus.textContent="🔊 RINGING (20s)";alarmSound.src="DTMF.mp3";alarmSound.loop=true;alarmSound.play();setTimeout(startBenitoSing,20000);}
+function startBenitoSing(){benitoStatus.textContent="🎤 SING (30s)";benitoInput.value="";setTimeout(checkBenitoLyrics,30000);}
+function checkBenitoLyrics(){const user=benitoInput.value.toLowerCase().replace(/[^a-z\s]/g,"").trim();const target="debi tirar mas fotos de cuando te tuve debi darte mas besos y abrazos las veces que pude".split(" ");const input=user.split(" ");let match=input.filter(w=>target.includes(w)).length;let percent=match/target.length;if(percent>=0.5){benitoStatus.textContent="✅ You’re free.";stopAlarm();}else{benitoStatus.textContent="❌ Not good enough. Again.";startBenitoCycle();}}
+
+// Here's Johnny Mode
+function startJohnnyMode(){ringing={mode:"johnny"};alarmSound.src="Japanese.mp3";alarmSound.loop=false;alarmSound.play();johnnyQuiz.style.display="block";quizQuestionsDiv.innerHTML="";let questions=[];for(let i=0;i<5;i++){let a=Math.floor(Math.random()*20)+1;let b=Math.floor(Math.random()*20)+1;let op=["+","-","*"][Math.floor(Math.random()*3)];questions.push({a,b,op,answer:eval(`${a}${op}${b}`)});}questions.forEach((q,i)=>{let div=document.createElement("div");div.innerHTML=`Q${i+1}: ${q.a} ${q.op} ${q.b} = <input type="number" id="q${i}">`;quizQuestionsDiv.appendChild(div);});let btn=document.createElement("button");btn.textContent="Submit Answers";quizQuestionsDiv.appendChild(btn);alarmSound.onended=()=>{startDeathCountdown();};btn.onclick=function(){let correct=0;for(let i=0;i<5;i++){let val=Number(document.getElementById(`q${i}`).value);if(val===questions[i].answer) correct++;}if(correct===5){alert("You survived the ritual!");stopAlarm();}else alert(`Wrong answers! You got ${correct}/5. Try again!`);};function startDeathCountdown(){quizQuestionsDiv.innerHTML="";let totalSeconds=Math.floor(Math.random()*(28800-1800)+1800);function updateCountdown(){let h=Math.floor(totalSeconds/3600);let m=Math.floor((totalSeconds%3600)/60);let s=totalSeconds%60;countdownDisplay.textContent=`${h}h ${m}m ${s}s`;if(totalSeconds>0) totalSeconds--;}updateCountdown();countdownInterval=setInterval(updateCountdown,1000);}}
+
+function startBrainrotMode(){ringing={mode:"brainrot"};alarmSound.src="brainrot.mp3";alarmSound.loop=true;alarmSound.play();brainrotQuiz.style.display="block";brainrotQuestionsDiv.innerHTML="";const riddles=[{q:"I rot your mind, yet you love me. Who am I?", answer:"brainrot"},{q:"I twist your thoughts, flood your feed, and linger. Who am I?", answer:"brainrot"},{q:"I make you scroll endlessly yet you cannot quit. Who am I?", answer:"brainrot"},{q:"I invade your dreams and memes. Who am I?", answer:"brainrot"},{q:"I corrupt your logic but you crave me. Who am I?", answer:"brainrot"}];riddles.forEach((r,i)=>{const div=document.createElement("div");div.innerHTML=`Riddle ${i+1}: ${r.q} <input type="text" id="br${i}">`;brainrotQuestionsDiv.appendChild(div);});const btn=document.createElement("button");btn.textContent="Submit Answers";brainrotQuestionsDiv.appendChild(btn);btn.onclick=function(){let correct=0;riddles.forEach((r,i)=>{const val=document.getElementById(`br${i}`).value.toLowerCase().trim();if(val===r.answer) correct++;});if(correct===5){alert("Brainrot defeated!");stopAlarm();}else alert(`Wrong! ${correct}/5 correct. Try again.`);};}
+</script>
+
+</body>
+</html>
